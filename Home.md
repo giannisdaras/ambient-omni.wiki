@@ -27,7 +27,7 @@ for sample in dataloader:
 
 ## 2. Change the order of your sampler
 
-The principle of ambient-o is that low-quality images can only be used for a subset of diffusion times. This means that the standard way of first sampling images and then diffusion times no longer works, as we may get inadmissible pairs. Instead, we need to change the order: first sample a noise level $\sigma_t$, and then sample an image with $sigma_{tn} < sigma_t$. This can be done inside the sampler using rejection sampling:
+The principle of ambient-o is that low-quality images can only be used for a subset of diffusion times. This means that the standard way of first sampling images and then diffusion times no longer works, as we may get inadmissible pairs. Instead, we need to change the order: first sample a noise level $\sigma_t$, and then sample an image with $\sigma_{tn} < \sigma_t$. This can be done inside the sampler using rejection sampling. A pseudo-code implementation is given below, while an example implementation can be found in here.
 
 ```
 # Infinite sampler for ambient-o, respecting sigma_tn
