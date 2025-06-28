@@ -62,3 +62,38 @@ class AmbientSampler(DistributedSampler):
                     sigma_t = (rnd_normal * self.edm_config.P_std + self.edm_config.P_mean).exp()
         self.dataset.sampled_sigma_t = {}
 ```
+
+# Loss
+
+The following shows an example implementation of an ambient EDM loss function.
+
+```
+class AmbientEDMLoss:
+    def __init__(self, P_mean=-1.2, P_std=1.2, sigma_data=0.5, *args, **kwargs):
+        self.P_mean = P_mean
+        self.P_std = P_std
+        self.sigma_data = sigma_data
+
+    def __call__(self, net, x_tn, sigma_tn, sigma_t, y=None, *args, **kwargs):
+        try:
+            net._set_static_graph()
+        except:
+            pass
+
+        sigma_tn = sigma_tn[:, None, None, None]
+        sigma_t = sigma_t[:, None, None, None]
+
+        # add additional noise to reach the level sigma
+        noise_tn_to_t = torch.randn_like(x_tn) * torch.sqrt(sigma_t ** 2 - sigma_tn ** 2)
+        x_t = x_tn + noise_tn_to_t
+
+        x_hat = net(x_t, sigma_t, y)        
+        x_tn_hat = (1 - sigma_tn ** 2 / sigma_t ** 2) * x_hat + (sigma_tn ** 2 / sigma_t ** 2) * x_t
+
+        edm_weight = (self.sigma_data ** 2 + sigma_t ** 2) / (sigma_t ** 2 * self.sigma_data ** 2)
+        ambient_factor = sigma_t ** 4 / ((sigma_t ** 2 - sigma_tn ** 2) ** 2)
+        ambient_weight = edm_weight * ambient_factor
+
+        loss = ambient_weight * ((x_tn_pred - x_tn) ** 2)
+        return loss
+```
