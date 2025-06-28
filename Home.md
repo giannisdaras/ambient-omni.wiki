@@ -25,7 +25,21 @@ for sample in dataloader:
     sigma_tn = sample['sigma_tn'] # annotation
 ```
 
-## 2. Adding noise once
+## 2. Change the order of your sampler
+
+The principle of ambient-o is that low-quality images can only be used for a subset of diffusion times. This means that the standard way of first sampling images and then diffusion times no longer works, as we may get inadmissible pairs. Instead, we need to change the order: first sample a noise level $\sigma_t$, and then sample an image with $sigma_{tn} < sigma_t$. This can be done inside the sampler using rejection sampling:
+
+```
+# Infinite sampler for ambient-o, respecting sigma_tn
+index = 0
+while True:
+    sigma_t ~ noise distribution
+    while dataset[i]['sigma_tn'] > sigma_t:
+        index = (index + 1) % len(dataset)
+    yield index
+```
+
+## 3. Adding noise once
 
 In order for ambient-o to work, the corrupted images must be noised to $\sigma_{tn}$ **once**. This is necessary in order for the global minimiser to be high-quality. If a different noise was used every time, the model would learn to generate the low quality data. In practice, this can be done by either storing a fixed noise in the dataset, or generating the noise with a fixed per-image seed such as the dataset index.
 
@@ -38,7 +52,7 @@ for sample in dataloader:
     x_tn = x + noise_tn
 ```
 
-## 3. Changing the diffusion loss to the ambient loss
+## 4. Changing the diffusion loss to the ambient loss
 
 To utilise the noisy image $x_{t_n}$ we must change the diffusion loss to be able to use it. This involves two steps: first, starting from our clean $x$ prediction using a neural network, we use Tweedie's formula to obtain a prediction of $x_{t_n}$. Second, compute the loss wrt our known $x_{t_n}$, multiplying by an additional factor to balance the loss scale across noise levels.
 
