@@ -25,7 +25,7 @@ for sample in dataloader:
     sigma_tn = sample['sigma_tn'] # annotation
 ```
 
-## 2. Adding noise once to level $\sigma_{tn}$
+## 2. Adding noise once
 
 In order for ambient-o to work, the corrupted images must be noised to $\sigma_{tn}$ **once**. This is necessary in order for the global minimiser to be high-quality. If a different noise was used every time, the model would learn to generate the low quality data. In practice, this can be done by either storing a fixed noise in the dataset, or generating the noise with a fixed per-image seed such as the dataset index.
 
