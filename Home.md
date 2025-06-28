@@ -7,7 +7,7 @@ that are often discarded, and how to use it for your own models.
 
 # How does ambient-omni do this?
 
-The first key idea is that corrupted or low-quality images become indistinguishable from high-quality images after a minimum noise level $t_n$. The second key idea is that, unlike the standard diffusion loss which requires target images with zero noise, the ambient diffusion loss is able to utilise images with arbitrary additive gaussian noise. Combining these two facts, ambient-o is able to extract signal from corrupted data without impacting generation quality, by first adding enough noise to mask the corruption and then training on the noised image.
+The first key idea is that corrupted or low-quality images become indistinguishable from high-quality images after a minimum noise level $\sigma_{tn}$. The second key idea is that, unlike the standard diffusion loss which requires target images with zero noise, the ambient diffusion loss is able to utilise images with arbitrary additive gaussian noise. Combining these two facts, ambient-o is able to extract signal from corrupted data without impacting generation quality, by first adding enough noise to mask the corruption and then training on the noised image.
 
 
 # How can I use this for my codebase?
