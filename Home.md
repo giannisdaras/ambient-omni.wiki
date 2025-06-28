@@ -3,7 +3,7 @@ Welcome to the ambient-omni wiki!
 # What is ambient-omni?
 
 Ambient-omni is a simple, principled framework to train high-quality diffusion models using all available images. Typically, diffusion models are trained on curated highly filtered data pools. We show that there is immense value in the lower-quality images
-that are often discarded.
+that are often discarded, and how to use it for your own models.
 
 # How does ambient-omni do this?
 
