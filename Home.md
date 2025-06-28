@@ -16,7 +16,7 @@ Starting from a standard diffusion implementation, you need only do four things:
 
 ## 1. Annotate your data
 
-For every sample in your dataset, you will need a minimum noise level $\sigma_{tn}$ at which it is indistinguishable from the high-quality parts. You can either use a **fixed value** or annotate using a **classifier**. A fixed value is faster and easier to implement, though requires hyper-parameter search and yields weaker results than the classifier. You should then be able to access $sigma_tn$ in the training loop. In pseudo-code this should work as follows:
+For every sample in your dataset, you will need a minimum noise level $\sigma_{tn}$ at which it is indistinguishable from the high-quality subset. You can either use a **fixed value** or annotate using a **classifier**. A fixed value is faster and easier to implement, though requires hyper-parameter search and yields weaker results than the classifier. You should then be able to access $sigma_{tn}$ in the training loop. In pseudo-code this should work as follows:
 
 ```
 # Accessing annotations during the training loop
