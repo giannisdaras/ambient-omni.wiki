@@ -10,7 +10,7 @@ Locality is defined as the property that the required context (i.e. pixel window
 
 Have you ever accidentally zoomed in so much in a picture that you can no longer tell what you were looking at? This is exactly how it works. Out-of-distribution and in-distribution images become indistinguishable given a sufficient zoom level. Thus, at noise levels such that the required context is below this critical zoom level, out-of-distribution images are just as good as in-distribution images.
 
-# How can use this for my code?
+# How can use this in my code?
 
 Starting from a standard diffusion implementation, you need only do two things:
 
