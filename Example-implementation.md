@@ -1,4 +1,4 @@
-# Distributed sampler
+# Sampler
 
 The following shows an example of an ambient distributed sampler. The annotations are stored in a separate data structure than the image data to avoid excessive io overhead due to rejection sampling.
 
