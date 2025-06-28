@@ -27,7 +27,7 @@ for sample in dataloader:
 
 ## 2. Change the order of your sampler
 
-The principle of ambient-o is that low-quality images can only be used for a subset of diffusion times. This means that the standard way of first sampling images and then diffusion times no longer works, as we may get inadmissible pairs. Instead, we need to change the order: first sample a noise level $\sigma_t$, and then sample an image with $\sigma_{tn} < \sigma_t$. This can be done inside the sampler using rejection sampling. A pseudo-code implementation is given below, while an example implementation can be found [https://github.com/giannisdaras/ambient-omni/wiki/Example-implementation#sampler](here).
+The principle of ambient-o is that low-quality images can only be used for a subset of diffusion times. This means that the standard way of first sampling images and then diffusion times no longer works, as we may get inadmissible pairs. Instead, we need to change the order: first sample a noise level $\sigma_t$, and then sample an image with $\sigma_{tn} < \sigma_t$. This can be done inside the sampler using rejection sampling. A pseudo-code implementation is given below, while an example implementation can be found [here](https://github.com/giannisdaras/ambient-omni/wiki/Example-implementation#sampler).
 
 ```
 # Infinite sampler for ambient-o, respecting sigma_tn
@@ -54,7 +54,7 @@ for sample in dataloader:
 
 ## 4. Changing the diffusion loss to the ambient loss
 
-To utilise the noisy image $x_{t_n}$ we must change the diffusion loss to be able to use it. This involves two steps: first, starting from our clean $x$ prediction using a neural network, we use Tweedie's formula to obtain a prediction of $x_{t_n}$. Second, compute the loss wrt our known $x_{t_n}$, multiplying by an additional factor to balance the loss scale across noise levels. A pseudo-code implementation is given below, while an example implementation can be found [https://github.com/giannisdaras/ambient-omni/wiki/Example-implementation#loss](here).
+To utilise the noisy image $x_{t_n}$ we must change the diffusion loss to be able to use it. This involves two steps: first, starting from our clean $x$ prediction using a neural network, we use Tweedie's formula to obtain a prediction of $x_{t_n}$. Second, compute the loss wrt our known $x_{t_n}$, multiplying by an additional factor to balance the loss scale across noise levels. A pseudo-code implementation is given below, while an example implementation can be found [here](https://github.com/giannisdaras/ambient-omni/wiki/Example-implementation#loss).
 
 ```
 # Changing the loss
