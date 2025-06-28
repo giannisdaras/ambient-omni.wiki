@@ -65,7 +65,7 @@ class AmbientSampler(DistributedSampler):
 
 # Loss
 
-The following shows an example implementation of an ambient EDM loss function.
+The following shows an example implementation of the ambient loss in the EDM framework.
 
 ```
 class AmbientEDMLoss:
