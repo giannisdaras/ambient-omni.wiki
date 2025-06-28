@@ -50,3 +50,4 @@ for sample in dataset:
         sigma_tn = test_levels[min_idx]
     annotations[path] = sigma_tn
 ```
+For research purposes, it may be useful to store the entire prediction trajectory `pred` in addition to `sigma_tn`, as we do in the paper code.
